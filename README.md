@@ -21,10 +21,10 @@ RoadFlow is a software that identifies vehicles on public roads using the YOLO A
 * JavaScript: Front-end logic for the map & pop-ups
 * Flask: Webserver & JSON endpoints
 * Ultralytics YOLO: Computer vision & vehicle detection (AI model)
-* MySQL: Powers the relational database used in the software
-* Requests: Lightweight HTTP library that handles web requests by interacting with API's
+* MySQL: The relational DB used to store data & calculated stats from image analasys
+* Requests: Fetching images & camera data from Trafikverket's open API
 * Leaflet: Interactive map and heatmap
-* ApexCharts: Powers the hourly chart's for each camera
+* ApexCharts: Powers the hourly charts for each camera
 * OpenCV: Encodes and compresses analyzed images
 
 ---
