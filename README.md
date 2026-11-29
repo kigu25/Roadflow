@@ -2,52 +2,63 @@
 ![RoadFlow DEMO](docs/roadflowDEMO.gif)
 
 ## What is RoadFlow
-RoadFlow is a software that identifies vehicles on public roads using the YOLO AI-model for object-identification. The detections, original and altered image along with related metadata & statistics are stored on a local SQL database. These statistics are used to visualise congestion & traffic intensity on roads over-time in a map/heatmap. RoadFlow is intended to be used as a situational-awarness prototype for authorities or companies.
+RoadFlow is a software that identifies vehicles on public roads using the YOLO AI-model for object-identification. The detections, original and altered image along with related metadata & statistics are stored on a local SQL database. These statistics are used to visualise congestion & traffic intensity on roads over time in a map/heatmap. RoadFlow is intended to be used as a situational-awarness prototype for authorities or companies.
+
+<br>
 
 ## Features
 * Vehicle detection with YOLO model
-* Analyze current trafic intensity
-* Analyze trafic intensity over time
-* Get near real-time data on trafic congestion
+* Analyze current traffic intensity
+* Analyze traffic intensity over time
+* Get near real-time data on traffic congestion
 * Heatmap for easy visualization
 * All cameras can easily be changed from one simple .txt file
 * Distinguishes missing data from low traffic
 * Logging and visualization of missing data
 * Instantly updating webpage when changing timeframes/dates
 * Separate --flags/commands for setup, image collection and webpage
-
+<br>
 
 ## Tech Stack
 * Python: Backend for pipelines and data-processing
 * JavaScript: Front-end logic for the map & pop-ups
 * Flask: Webserver & JSON endpoints
 * Ultralytics YOLO: Computer vision & vehicle detection (AI model)
-* MySQL: The relational DB used to store data & calculated stats from image analasys
+* MySQL: The relational DB used to store data & calculated stats from image analysis
 * Requests: Fetching images & camera data from Trafikverket's open API
 * Leaflet: Interactive map and heatmap
 * ApexCharts: Powers the hourly charts for each camera
 * OpenCV: Encodes and compresses analyzed images
 
+
+<br>
+
 ---
+
+<br>
 
 # User manual
 ### This software is tested on Python 3.13
 Make sure to always run the software from the project-root folder for it to work as intended.
+
+<br>
 
 ### Before installation, make sure that the following is installed on your pc.
 - Python 3.13 or newer
 - MySQL Server
 - MySQL Workbench
 
+<br>
 
 ### Foundations of the software
 This software is semi-automatic. Meaning, that all cameras the end-user wants to fetch images from is entered once in the file `selected_cameras.txt`.
 <br><br>
 Those selected cameras are then matched against the "real" cameras from trafikverket, to get their unique IDs. Therefore it's crucial to follow **Step 1** under `Run software` later down in this document.
 <br><br>
-After the setup has completed and the message `Successful setup` appears in the terminal, the software can be ran using the flag `--pipeline`. This will run the image_collecting and analyzing.
+After the setup has completed and the message `Successful setup` appears in the terminal, the software is ran using the flag `--pipeline`. This will run the image_collecting and analyzing.
 <br><br>
-When there are "enough" images & data collected the webpage beacomes useful to visualize data. The webpage is ran using `python main.py`. 
+When there are "enough" images & data collected the webpage beacomes useful to visualize the data collected. The webpage is ran using `python main.py`. 
+
 <br><br>
 ### Software settings
 The fixed cadence for polling images from trafikverket is set to `180 seconds`. This is enforced by storing the start-time of each image-polling iteration and calculating a total-time that the latest iteration took. For example, if one iteration of image-polling took 110 seconds, the software will sleep for 70 seconds before starting a new iteration. If an iteration took longer than 180 sec, the software will not sleep but instead directly run a new iteration.
@@ -88,17 +99,18 @@ If the `avg_vehicles` == null, the function that actually changes the colors wil
 - Make sure that `DB_PORT` is numeric and don't change the `DB_NAME`.
 
 ### 7. Add your Carto Basemaps API key to get a working map
-- Go to https://carto.com/basemaps/apikey 
+- Go to [carto.com/basemaps/apikey](https://carto.com/basemaps/apikey)
 - Fill in your information and create an account
 - Get an API key & copy it
 - In your preferred code editor go to the file -> 'webpage/static/leaf_map.js'
 - At top you will paste your API key as a string
 
-### **These steps are very crucial. Follow them to the point!**
-
-### 7. Done 
+### 8. Done 
 - Now the installation part is done, check running section to see how to run the software.
+
+### **The above steps are very crucial. Follow them to the point!**
 <br><br>
+
 
 # Run the software:
 
@@ -117,3 +129,20 @@ If the `avg_vehicles` == null, the function that actually changes the colors wil
 - If you click on a camera-icon on the map, that camera's last images for the whole-collection window along with some data for that camera is displayed under the map.
 - If the time-slider is used and a camera is clicked a pop-up will appear that shows that camera's latest image in the selected time-frame along with some data for that time-frame.
 - *If the pipeline is already running you can open a second terminal, activate the venv and run the webpage at the same time*
+
+
+<br>
+
+## Software Limits
+* Time of day: The AI model has a hard time detecting vehicles when it's dark outside. Therefore the map will show 'low traffic' on dark-hours
+* Data is stored and calculated by vehicles/image and not by the flow of traffic
+* Each image is fetched from Trafikverket with a cadence of three minutes. That means that sudden stops in the traffic flow can be missed by the software
+
+## Credits / License
+* Camera data and images: Trafikverket's open API
+* Map & tiles: CARTO / OpenStreetMap contributors
+* Object detection/Computer vision: Ultralytics YOLO (AGPL-3.0)
+
+<br>
+
+*This project is licensed under the MIT License, see LICENSE*
