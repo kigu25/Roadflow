@@ -86,7 +86,14 @@ If the `avg_vehicles` == null, the function that actually changes the colors wil
 - Fill in your corresponding credentials for: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `trafikverket_api_key`. <br> 
 - Make sure that `DB_PORT` is numeric and don't change the `DB_NAME`.
 
-    **This step is crucial. Follow it!**
+### 7. Add your Carto Basemaps API key to get a working map
+- Go to https://carto.com/basemaps/apikey 
+- Fill in your information and create an account
+- Get an API key & copy it
+- In the project-folder go to the file 'webpage/static/leaf_map.js'
+- At top you will paste your API key as a string
+
+### **These steps are very crucial. Follow them to the point!**
 
 ### 7. Done 
 - Now the installation part is done, check running section to see how to run the software.
