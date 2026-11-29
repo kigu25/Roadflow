@@ -1,3 +1,5 @@
+const carto_key = ""  //Fill in your carto api key here. 
+
 const map = L.map('leaf_map').setView([56.68, 12.87], 8);
 const map_slider_date_select = document.getElementById("date_select")
 const circle_marker_dict = {}
@@ -16,7 +18,7 @@ const unavailable_camera_icon = L.icon({
 
 
 
-L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=', //Fill in your carto api key here.  
+L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${carto_key}`, 
     {
     subdomains: 'abcd',
     maxZoom: 16,
