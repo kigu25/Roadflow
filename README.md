@@ -149,4 +149,4 @@ If the `avg_vehicles` == null, the function that actually changes the colors wil
 
 <br>
 
-*This project is licensed under the MIT License, see LICENSE*
+*This project is licensed under the AGPL-3.0 License, see [LICENSE](LICENSE)*
