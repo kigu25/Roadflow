@@ -1,6 +1,3 @@
-# RoadFlow
-
-
 ## What is RoadFlow
 RoadFlow is a software that identifies vehicles on public roads using the YOLO AI-model for object-identification. The detections, original and altered image along with related metadata & statistics are stored on a local SQL database. These statistics are used to visualise congestion & traffic intensity on roads over time in a map/heatmap. RoadFlow is intended to be used as a situational-awarness prototype for authorities or companies.
 
@@ -126,7 +123,7 @@ If the `avg_vehicles` == null, the function that actually changes the colors wil
 
 ### 2. Start collecting images, analyzing & inserting to DB
 - Start main with the flag `python main.py --pipeline`, this will make the software fetch images, analyze them, create folders on the hard-drive and insert data to the DB. Let this run for a few minutes.
-- After a few minutes you'll have a couple new sub-folders in image_storage. Every image is saved with its corresponding analyzed image. If you then query the database there will be some data show aswell.
+- After a few minutes you'll have a couple new sub-folders in image_storage. Every image is saved with its corresponding analyzed image. If you then query the database there will be some data shown as well.
 
 ### Normal software-run
 - Run main without any flag `python main.py`, this will start the application's webpage.
