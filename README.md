@@ -5,6 +5,9 @@
 ## What is RoadFlow
 RoadFlow is a software that identifies vehicles on public roads using the YOLO AI-model for object-identification. The detections, original and altered image along with related metadata & statistics are stored on a local SQL database. These statistics are used to visualise congestion & traffic intensity on roads over time in a map/heatmap. RoadFlow is intended to be used as a situational-awarness prototype for authorities or companies.
 
+<br>
+<br>
+
 ![RoadFlow DEMO](docs/roadflowDEMO.gif)
 
 
